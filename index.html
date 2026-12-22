@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominic — Bartender &amp; Mixologia | Teresina – PI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #191919;
+      --surface-2: #202020;
+      --text: #f4f1ea;
+      --muted: #b6b0a5;
+      --accent: #d4a359;
+      --border: rgba(244, 241, 234, 0.12);
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: min(var(--max), 92vw); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(17, 17, 17, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.12;
+    }
+
+    h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin-bottom: 18px; }
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin-bottom: 12px; }
+
+    .hero p {
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin-bottom: 28px;
+    }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #121212; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ghost { border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-sub { color: var(--muted); max-width: 54ch; font-size: 0.98rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: var(--surface-2);
+      display: block;
+    }
+
+    .card-body { padding: 18px; display: grid; gap: 8px; }
+    .tag {
+      color: var(--accent);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .card h3 { font-size: 1.55rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .pillar h3 { font-size: 1.4rem; margin-bottom: 8px; color: var(--accent); }
+    .pillar p { color: var(--muted); font-size: 0.95rem; }
+
+    .cta-box {
+      background: linear-gradient(145deg, #1d1a15, #151515);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 8px 0;
+    }
+
+    .brief-item {
+      background: rgba(17, 17, 17, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#topo">DOMINIC</a>
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#formatos">Atuação</a>
+        <a href="#contato">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Bartender &amp; Mixologia · Teresina – PI</div>
+        <h1>Presença de balcão, técnica e estética em cada serviço.</h1>
+        <p>
+          Com cerca de 4 anos de experiência em bares, shows, casas de festas, casamentos, formaturas e eventos
+          sociais ou corporativos, entrego coquetelaria consistente, apresentação cuidada e ritmo de operação.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contato">Solicitar disponibilidade</a>
+          <a class="btn btn-ghost" href="#galeria">Ver galeria de drinks</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Trajetória</div>
+            <h2>Do atendimento ágil à carta sob medida</h2>
+          </div>
+          <p class="section-sub">
+            Formação em mixologia, leitura de público e padronização de receitas para manter qualidade do primeiro ao
+            último copo.
+          </p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Eventos &amp; Celebrações</h3>
+            <p>Casamentos, formaturas, aniversários e confraternizações com fluxo organizado e visual de destaque.</p>
+          </div>
+          <div class="pillar">
+            <h3>Bares &amp; Casas Noturnas</h3>
+            <p>Execução rápida em horários de pico, clássicos bem tirados e opções refrescantes de alto giro.</p>
+          </div>
+          <div class="pillar">
+            <h3>Criação de Carta</h3>
+            <p>Desenvolvimento de assinaturas, releituras e alternativas sem álcool alinhadas ao conceito do espaço.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Portfólio Visual</div>
+            <h2>Galeria de drinks</h2>
+          </div>
+          <p class="section-sub">
+            Caipirinhas e execuções de carta registradas em operação (composição exata da casa não divulgada por falta de ficha técnica confirmada).
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <img src="330821.jpg" alt="Caipirinha de limão em copo longo com gelo" />
+            <div class="card-body">
+              <span class="tag">Caipirinha · Clássico</span>
+              <h3>Caipirinha de Limão</h3>
+              <p class="meta">Cítrico e refrescante · Copo longo, rodela de limão.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="330814.jpg" alt="Caipirinha de morango com gelo picado" />
+            <div class="card-body">
+              <span class="tag">Caipirinha · Frutado</span>
+              <h3>Caipirinha de Morango</h3>
+              <p class="meta">Doce-cítrico · Copo longo, morango fatiado (usar recorte sem barra).</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="330815.jpg" alt="Caipirinha de kiwi com hortelã e sementes" />
+            <div class="card-body">
+              <span class="tag">Caipirinha · Herbal &amp; Frutado</span>
+              <h3>Caipirinha de Kiwi com Hortelã</h3>
+              <p class="meta">Refrescante e texturizado · Copo longo, ramo de hortelã (usar recorte).</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="330818.jpg" alt="Drink cítrico alaranjado em taça com laranja" />
+            <div class="card-body">
+              <span class="tag">Carta da Casa · Execução</span>
+              <h3>Criação Cítrica da Casa</h3>
+              <p class="meta">Efervescente e aromático · Taça de vidro, laranja.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="330820.jpg" alt="Drink em caneca de cobre com espuma densa" />
+            <div class="card-body">
+              <span class="tag">Carta da Casa · Execução</span>
+              <h3>Criação Cremosa em Cobre</h3>
+              <p class="meta">Espuma densa e finalização herbal · Caneca de cobre (recortar legenda).</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="330822.jpg" alt="Drink azul em taça furacão com limão" />
+            <div class="card-body">
+              <span class="tag">Carta da Casa · Execução</span>
+              <h3>Criação Blue da Casa</h3>
+              <p class="meta">Visual intenso e refrescante · Taça furacão, limão.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="330819.jpg" alt="Dupla de drinks no balcão: vermelho com morango e cítrico" />
+            <div class="card-body">
+              <span class="tag">Bastidores · Operação</span>
+              <h3>Dupla de Balcão</h3>
+              <p class="meta">Ritmo de serviço e consistência · Copo longo e jarra.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formatos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Como Contratar</div>
+            <h2>Modelos de atendimento</h2>
+          </div>
+          <p class="section-sub">Estrutura adaptável ao tamanho do evento, estrutura do local e perfil dos convidados.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Bartender Operacional</h3>
+            <p>Atuação direta no balcão do bar ou casa, com foco em velocidade, padrão e acabamento.</p>
+          </div>
+          <div class="pillar">
+            <h3>Bar para Eventos</h3>
+            <p>Planejamento de carta (clássica, autoral, tropical ou sem álcool) e dimensionamento de serviço.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="cta-box">
+          <div class="eyebrow">Agenda &amp; Propostas</div>
+          <h2>Vamos fechar a operação do seu próximo evento</h2>
+          <p class="section-sub">Envie os dados essenciais no WhatsApp ou Instagram para receber uma proposta objetiva:</p>
+          <div class="brief-grid">
+            <div class="brief-item"><strong>1. Data e horário</strong></div>
+            <div class="brief-item"><strong>2. Local / bairro</strong></div>
+            <div class="brief-item"><strong>3. Nº de convidados</strong></div>
+            <div class="brief-item"><strong>4. Estilo de carta</strong></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://wa.me/5547997004555?text=Ol%C3%A1%2C%20Dominic!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20servi%C3%A7o%20de%20bar." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-ghost" href="https://instagram.com/dom.miranha" target="_blank" rel="noopener">@dom.miranha no Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>Dominic · Bartender &amp; Mixologia · Teresina – PI</span>
+      <span>WhatsApp: (47) 99700-4555 · @dom.miranha</span>
+    </div>
+  </footer>
+</body>
+</html>
